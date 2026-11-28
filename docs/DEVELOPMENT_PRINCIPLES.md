@@ -43,3 +43,25 @@ operator-editable deployment manifest must be readable and self-contained.
 This standard applies to new files and all future revisions, including
 v0.4.5 and subsequent releases. Configuration readability is a PR review
 criterion, not an optional cleanup after implementation.
+
+## Wiki maintenance
+
+The [project Wiki](https://github.com/Ballantin/asus-ai-router-controller/wiki) is the user and administrator guide. The repository documentation and shipped
+configuration files are the authoritative technical reference for each
+release. Pin links for release-specific behaviour to the applicable tag
+or commit and identify any guidance that applies to development builds.
+
+- Review affected Wiki pages when changing user-facing behaviour,
+  requirements, supported hardware, configuration, installation,
+  troubleshooting or upgrade procedures. Prepare corresponding updates
+  in the same workstream and record their status in the PR.
+- Use descriptive headings, consistent navigation and a visible version
+  applicability note on each page. Link to the source for exact behaviour
+  and identify hardware-tested scope and outstanding validation.
+- Before publishing, check technical accuracy against the applicable
+  source, review rendered examples and navigation, and confirm that all
+  examples use synthetic deployment details. Keep credentials, topology
+  and raw operational evidence out of the public Wiki.
+- Follow the [release documentation checklist](HANDOVER.md#release-documentation-checklist)
+  when shipping a release. Standalone Wiki maintenance can be published
+  independently of a controller release.

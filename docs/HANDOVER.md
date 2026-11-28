@@ -10,6 +10,20 @@ v0.4.0 has shipped. After the security workstream merges, base v0.4.5 on updated
 
 Security workstream: read security-assurance.md and PROJECT_STATUS.md. Required checks: regression, source-quality, static-security, secrets, container-vulnerabilities. SARIF upload is push/schedule/manual only. Review thresholds and exceptions before changing CI; no bypass or production deployment. Verify current branch and CI logs before PR or merge.
 
+## Release documentation checklist
+
+- [ ] Review the [Wiki](https://github.com/Ballantin/asus-ai-router-controller/wiki) for changes
+  in hardware support, installation, configuration, administration and
+  upgrade or rollback procedures.
+- [ ] Check affected pages against the release candidate and hardware
+  acceptance evidence. Verify version notes, pinned source links,
+  rendered formatting and sidebar navigation. Use synthetic examples
+  and keep deployment evidence private.
+- [ ] After the release tag is published, verify the live Wiki, README
+  links and release references. Record the Wiki page links or revision
+  in the release handover. If the release needs no Wiki edits, record
+  that the comparison was completed.
+
 ## Accepted security baseline (2026-11-27)
 
 Use current main, verify its head and CI, and read the current policy section of security-assurance.md before changing scanners. Implementation baseline c8131b0 passed final post-merge regression/security/managed analysis/dependency graph. Owner confirmed all 11 Dependabot alerts Fixed, zero open. Semgrep removed; router-policy.py and its independent fixtures are mandatory, with residual registry coverage gap recorded. Preserve all five required check names, SHA pins, least-privilege publication and exception boundaries. Only deferred Alpine PR #7 open at checkpoint. Documentation-only closure does not authorize a release or production deployment. v0.4.5 should inherit the security-hardened main after owner confirms branch base and ISP activation.
