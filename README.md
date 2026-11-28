@@ -13,6 +13,7 @@ The AI board invokes a restricted SSH command over its internal management link.
 - [Hardware acceptance results](docs/acceptance-tests.md#v040-hardware-acceptance-results)
 - [Changelog](CHANGELOG.md)
 - [Project roadmap](ROADMAP.md)
+- [Development principles](docs/DEVELOPMENT_PRINCIPLES.md)
 - [Security policy and private vulnerability reporting](SECURITY.md)
 - [Security assurance and scanning](docs/security-assurance.md)
 

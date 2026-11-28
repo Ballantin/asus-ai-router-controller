@@ -1,10 +1,27 @@
+# ============================================================
+# ASUS AI Router Controller — AI-board scheduler v0.1.0
+# ============================================================
+# Deploy on the AI board, not the main router. See installation.md
+# in docs/ for image build, external SSH volume and key provisioning.
+# Only the restricted SSH command changes router state.
+
 services:
   router-controller:
+    # 1. Image and lifecycle
+    # Use the approved local scheduler image; rebuild/upgrade only
+    # after validation. Restart unless manually stopped; init reaps
+    # child processes.
     image: router-controller:0.1.0
     container_name: router-controller
+    # Host networking is required for the internal management link.
+    # No published ports or Docker socket are needed.
     network_mode: host
     restart: unless-stopped
     init: true
+    # 2. Security boundary
+    # Existing external SSH volume contains restricted key and pinned
+    # known_hosts. Mount read-only at the current root SSH path.
+    # Do not add privileges, capabilities, devices or writable mounts.
     volumes:
       - router-controller-ssh:/root/.ssh:ro
     read_only: true
@@ -12,15 +29,28 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    # 3. Environment
+    # RECONCILE_INTERVAL: seconds slept after each execution (30).
+    # TZ: UTC for consistent logs.
+    # ROUTER_USER: mandatory; supply locally via Compose environment.
+    # Never commit actual deployment credentials or local settings.
     environment:
       - RECONCILE_INTERVAL=30
       - TZ=UTC
       - ROUTER_USER=${ROUTER_USER:?Set ROUTER_USER to the router SSH username}
+    # 4. Logging
+    # Rotate JSON logs at 5 MB, retain at most three files.
     logging:
       driver: json-file
       options:
         max-size: "5m"
         max-file: "3"
+    # 5. Scheduler command — implementation, not a tuning interface
+    # SSH is non-interactive, uses the dedicated key, verifies the
+    # pinned host key and invokes the restricted router command.
+    # Timeout: TERM after 15 seconds, KILL after 5 more if necessary.
+    # Connect timeout 5s, keepalive 5s, count 2. Sleep follows success
+    # or failure. The management address is the internal AI-board link.
     command:
       - /bin/sh
       - -c
@@ -46,6 +76,9 @@ services:
           fi
           sleep "$${RECONCILE_INTERVAL}"
         done
+
+# 6. External volume — provision before starting Compose.
+# Preserve key ownership and permissions; never embed key material.
 volumes:
   router-controller-ssh:
     external: true

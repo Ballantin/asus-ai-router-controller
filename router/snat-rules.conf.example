@@ -1,31 +1,70 @@
-# AI Board NAT Controller — SNAT configuration v0.3.0
+# ============================================================
+# ASUS AI Router Controller — SNAT configuration v0.4.0
+# ============================================================
+#
+# 1. RULE FORMAT
+# ------------------------------------------------------------
 # Enabled|Source|Destination|Protocol|DestinationPort|TranslateTo
 #
-# Enabled: 1 (enabled), 0 (disabled; still syntax-checked).
-# Source: IPv4 or CIDR (192.168.1.100, 192.168.1.0/24,
-#         0.0.0.0/0 for all sources). Network-aligned CIDRs required.
-# Destination: any, IPv4, or network-aligned CIDR.
-# Protocol: any, tcp, udp, icmp (case-sensitive).
-# DestinationPort: any, 443, or inclusive range 8000:9000.
-#                  TCP/UDP only; use any for other protocols.
-#                  Valid numbers 1–65535; no leading zeroes.
-# TranslateTo: WAN_IP (validated primary address) or explicit IPv4
-#              assigned/routed by your ISP; ownership not validated.
-# IPv4 octets and prefixes must be decimal without leading zeroes.
-# Rules evaluated in file order; first matching SNAT wins.
-# Unmatched traffic falls through to ASUS rules. WAN interface automatic.
-# Empty ruleset installs an empty managed chain in ENFORCE.
-# All six fields mandatory, no spaces or inline comments.
-# Blank lines and full-line # comments ignored.
-# Invalid input blocks entire update; existing NAT stays in place.
-# Existing connections may retain previous mappings.
-# Replace atomically using sibling .new file and mv.
+# All six fields mandatory, case-sensitive, pipe-delimited.
+# No spaces, tabs, inline comments or leading zeroes in numbers.
+# Blank lines and full-line # comments are ignored.
 #
-# Examples (inactive; replace documentation addresses locally):
+# 2. FIELD REFERENCE
+# ------------------------------------------------------------
+# Enabled
+#   0 = disabled; still syntax-checked.
+#   1 = enabled.
+#
+# Source
+#   Single IPv4 or network-aligned CIDR.
+#   Examples: 192.168.1.100, 192.168.1.0/24, 0.0.0.0/0
+#   (all sources). Host bits in CIDRs are rejected.
+#
+# Destination
+#   any, single IPv4 or network-aligned CIDR.
+#
+# Protocol
+#   any, tcp, udp or icmp.
+#
+# DestinationPort
+#   any, single port 1–65535, or inclusive colon range.
+#   Examples: any, 443, 8000:9000.
+#   Numeric ports/ranges require tcp or udp; otherwise use any.
+#
+# TranslateTo
+#   WAN_IP = validated primary WAN address.
+#   Explicit IPv4 = address assigned/routed by your ISP.
+#   Address ownership is not validated.
+#
+# 3. ORDER AND SAFETY
+# ------------------------------------------------------------
+# First matching SNAT wins; rules are evaluated in file order.
+# Unmatched traffic falls through to ASUS rules.
+# WAN interface selection is automatic.
+# Empty ruleset installs an empty managed chain in ENFORCE.
+#
+# Invalid input blocks the proposed update; independently
+# identified runtime DNAT withdrawals may still occur.
+# Existing connections may retain previous mappings.
+# Prepare a sibling .new file and replace atomically with mv on
+# the same filesystem.
+#
+# 4. EXAMPLES — COMMENTED OUT
+# ------------------------------------------------------------
+# One LAN host to a specific HTTPS destination via primary WAN.
 # 1|192.168.1.100|198.51.100.20|tcp|443|WAN_IP
+#
+# LAN subnet, TCP destination port range, primary WAN.
 # 1|192.168.1.0/24|any|tcp|8000:9000|WAN_IP
+#
+# One host, all destinations/protocols, additional public IP.
 # 1|192.168.1.100/32|any|any|any|203.0.113.11
+#
+# Disabled DNS-specific rule, primary WAN.
 # 0|192.168.1.100|any|udp|53|WAN_IP
 #
-# Active configuration — intentionally disabled example:
+# 5. ACTIVE CONFIGURATION — INTENTIONALLY DISABLED
+# ------------------------------------------------------------
+# Replace documentation addresses locally; review in AUDIT first.
 0|192.168.1.100|198.51.100.20|tcp|443|WAN_IP
