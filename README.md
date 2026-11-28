@@ -2,6 +2,8 @@
 
 Autonomous router configuration management using the ASUS AI board and native hardware-accelerated NAT.
 
+**[Project Wiki](https://github.com/Ballantin/asus-ai-router-controller/wiki)** · [Getting started](https://github.com/Ballantin/asus-ai-router-controller/wiki/Getting-started) · [Configuration reference](https://github.com/Ballantin/asus-ai-router-controller/wiki/Configuration-reference)
+
 ## Status
 
 [v0.4.0](https://github.com/Ballantin/asus-ai-router-controller/releases/tag/v0.4.0) is the current experimental release. It combines primary-address SNAT and source-aware TCP and UDP DNAT. Hardware acceptance used a GT-BE19000AI running stock Asuswrt with BusyBox 1.24.1, iptables 1.4.12.2 and a PPPoE WAN. The AI board scheduler is v0.1.0.
