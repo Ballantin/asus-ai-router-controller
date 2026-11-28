@@ -26,3 +26,6 @@
 - Owner approved replacing Semgrep after validated local-rule fixture parity and review of observed registry coverage. Retain mandatory static-security check and router-policy SARIF, other independent scanners and regression safeguards. Local lexical policy is not a general-purpose SAST engine; revisit coverage when introducing new technologies. Remove vulnerable scanner dependencies rather than override constraints or dismiss alerts. Validate standalone candidate and obtain merge approval.
 
 - Security implementation acceptance recorded 2026-11-27 at c8131b0: PRs #3/#12/#13/#15 merged; final main regression/security/managed analysis/dependency graph passed; owner dashboard zero open and 11 Fixed Dependabot alerts. Maintain the current policy at the top of security-assurance.md. Documentation closure follows normal protected PR process. Deferred Alpine #7 and hardware acceptance remain outside this closure.
+
+## Development principles
+- Self-documenting configuration is a mandatory review standard. Follow [Development principles](DEVELOPMENT_PRINCIPLES.md) for readable sectioned annotations, complete field references, safe examples and comment-only semantic verification.

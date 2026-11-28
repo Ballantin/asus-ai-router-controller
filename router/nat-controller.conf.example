@@ -1,29 +1,71 @@
-# AI Board NAT Controller — general configuration v0.4.0 (development)
-# MODE: DISABLED removes managed rules; AUDIT reports drift without
-# changing existing rules; ENFORCE installs and repairs desired rules.
-# EXPECTED_WAN_IP: primary WAN IPv4 address, not an additional IP.
-# A mismatch blocks audit/enforcement; DISABLED cleanup bypasses WAN checks.
-# MODE and EXPECTED_WAN_IP mandatory; case-sensitive KEY=VALUE, no spaces.
-# DNAT_ALLOWED_INTERFACES: optional with no enabled DNAT; required for
-# enabled DNAT. Comma-separated interface names, no
-# duplicates, maximum 32. Only explicitly authorised LAN/VLAN interfaces.
-# Route and local-address validation must also pass; never list WAN or
-# management interfaces. Omission grants no DNAT destination permissions.
-# DNAT_RUNTIME_POLICY: optional, default WITHDRAW_UNSAFE.
-# PRESERVE: retain installed rules on runtime destination failures.
-# WITHDRAW_UNSAFE: withdraw only mappings with confirmed unsafe destinations.
-# WITHDRAW_UNVERIFIED: also withdraw mappings whose safety cannot be verified.
-# Applies to installed mappings in ENFORCE; AUDIT never writes.
-# All proposed mappings must still pass destination validation; Force is
-# independent. Existing conntrack entries may survive withdrawal.
-# Blank lines and full-line # comments accepted; no inline comments.
-# Invalid proposed configuration leaves existing rules in place, except
-# independently identified runtime withdrawal under the selected policy.
-# Replace atomically using a sibling .new file and mv.
-# Documentation address below MUST be replaced locally.
+# ============================================================
+# ASUS AI Router Controller — General configuration v0.4.0
+# ============================================================
+#
+# Review every setting before enabling enforcement.
+# Syntax: case-sensitive KEY=VALUE, one occurrence per key.
+# Blank lines and full-line # comments are allowed.
+# No spaces, tabs, inline comments or unknown keys in settings.
+#
+# 1. OPERATING MODE
+# ------------------------------------------------------------
+# Required: Yes. No implicit default; example uses AUDIT.
+#
+#   DISABLED  Remove controller-owned rules; bypass WAN and
+#             rules-file validation for cleanup.
+#   AUDIT     Report drift without modifying existing rules.
+#   ENFORCE   Install and repair desired managed rules.
+#
+# Start with AUDIT; review results before enabling ENFORCE.
 MODE=AUDIT
+
+# 2. EXPECTED PRIMARY WAN ADDRESS
+# ------------------------------------------------------------
+# Required: Yes. Format: decimal IPv4, no leading zeroes.
+#
+# Must match the primary WAN address, not an additional address.
+# A mismatch blocks AUDIT and ENFORCE. DISABLED cleanup bypasses
+# WAN validation.
+#
+# IMPORTANT: Replace this documentation address locally.
 EXPECTED_WAN_IP=203.0.113.10
 
+# 3. DNAT DESTINATION INTERFACE ALLOWLIST
+# ------------------------------------------------------------
+# Required: With enabled DNAT; otherwise optional.
+# Default if omitted: no authorised DNAT destination interfaces.
+#
+# Comma-separated list of 1–32 distinct interface names.
+# Each name: 1–15 characters; starts with a letter, digit or
+# underscore; remaining characters may also include dots/hyphens.
+# Example: br0,br1 (only if both are authorised LAN/VLAN interfaces).
+#
+# Never list WAN, loopback (lo) or management interfaces.
+# Destination route and local-address validation must also pass.
+# Allowlisting an interface is not sufficient by itself.
 DNAT_ALLOWED_INTERFACES=br0
 
+# 4. DNAT RUNTIME DESTINATION SAFETY
+# ------------------------------------------------------------
+# Required: No. Default: WITHDRAW_UNSAFE.
+#
+#   PRESERVE
+#     Retain installed rules on runtime destination failures.
+#
+#   WITHDRAW_UNSAFE
+#     Withdraw only mappings with confirmed unsafe destinations.
+#
+#   WITHDRAW_UNVERIFIED
+#     Also withdraw mappings whose safety cannot be verified.
+#
+# Applies to installed mappings in ENFORCE; AUDIT never writes.
+# All proposed mappings must pass destination validation regardless
+# of policy or Force. Existing conntrack entries may survive removal.
 DNAT_RUNTIME_POLICY=WITHDRAW_UNSAFE
+
+# 5. SAFE CONFIGURATION CHANGES
+# ------------------------------------------------------------
+# Invalid proposed configuration leaves existing rules in place,
+# except independently identified runtime withdrawals under the
+# selected policy. Prepare a sibling .new file, review it, then
+# replace the configuration atomically with mv on the same filesystem.
